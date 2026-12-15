@@ -37,6 +37,28 @@ using namespace std;
 
 /*  Solution */
 
+class Book {
+    private:
+        string title = "";
+        string author = "";
+        int publicationYear = 0;
+        string ISBN = "";
+
+    public:
+        void setBookDetails(string titleB, string authorB, int publicationYearB, string ISBNB) {
+            title = titleB;
+            author = authorB;
+            publicationYear = publicationYearB;
+            ISBN = ISBNB;
+        }
+
+        void displayBookDetails() {
+            cout << "Title: " << title << endl;
+            cout << "Author: " << author << endl;
+            cout << "Publication Year: " << publicationYear << endl;
+            cout << "ISBN: " << ISBN << endl;
+        }
+};
 
 
 int main() {
