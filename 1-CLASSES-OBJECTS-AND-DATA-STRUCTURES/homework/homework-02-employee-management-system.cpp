@@ -39,6 +39,57 @@ using namespace std;
 
 /*  Solution */
 
+class Employee {
+    // Parameters
+private:
+    int id;
+    string name;
+    string designation;
+    float salary;
+
+    // Behaviours
+public:
+    // Default constructor
+    Employee() {
+        id = 0;
+        name = "";
+        designation = "";
+        salary = 0.0;
+    }
+
+    // Parametric constructor
+    Employee(int idP, string nameP, string designationP, float salaryP) {
+        id = idP;
+        name = nameP;
+        designation = designationP;
+        salary = salaryP;
+    }
+
+    // Other methods
+    void setID(int idP) {
+        id = idP;
+    }
+
+    void setName(string nameP) {
+        name = nameP;
+    }
+
+    void setDesignation(string designationP) {
+        designation = designationP;
+    }
+
+    void setSalary(float salaryP) {
+        salary = salaryP;
+    }
+
+    void displayDetails() {
+        cout << "ID: " << id << endl;
+        cout << "Name: " << name << endl;
+        cout << "Designation: " << designation << endl;
+        cout << "Salary: " << salary << endl;
+    }
+
+};
 
 
 int main() {
