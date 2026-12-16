@@ -27,8 +27,9 @@ class BankAccount {
 
     public:
         // Constructor
-        BankAccount(int accountNumber, const string &holderName, double initialBalance) {
+        BankAccount(int accountNumberP, const string &holderName, double initialBalance) {
             // TODO: Initialize member variables
+            accountNumber = accountNumberP;
         }
 
         // Member functions
