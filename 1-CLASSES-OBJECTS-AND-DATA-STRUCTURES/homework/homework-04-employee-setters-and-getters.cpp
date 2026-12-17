@@ -36,14 +36,57 @@ using namespace std;
 */
 
 class Employee {
-    private:
-        string name;
-        int age;
-        string position;
-        double salary;
+    // Properties
+    // Private members
+private:
+    string name;
+    int age;
+    string position;
+    double salary;
 
-    public:
-        // TODO: Implement setters and getters
+public:
+    // TODO: Implement setters and getters
+    Employee() {
+        name = "";
+        age = 0;
+        position = "";
+        salary = 0.0;
+    }
+
+    // Setters
+    void setName(const string &nameP) {
+        name = nameP;
+    }
+
+    void setAge(int ageP) {
+        age = ageP;
+    }
+
+    void setPosition(const string &positionP) {
+        position = positionP;
+    }
+
+    void setSalary(double salaryP) {
+        salary = salaryP;
+    }
+
+    // Getters
+    string getName() const {
+        return name;
+    }
+
+    int getAge() const{
+        return age;
+    }
+
+    string getPosition() const {
+        return position;
+    }
+
+    double getSalary() const {
+        return salary;
+    }
+
 
 };
 
@@ -51,6 +94,17 @@ class Employee {
 int main() {
 
     // TODO: Test the Employee class by creating an object, setting attributes, and getting attribute values
+
+    Employee employee;
+    employee.setName("John Doe");
+    employee.setAge(30);
+    employee.setPosition("Software Engineer");
+    employee.setSalary(1000.0);
+
+    cout << "Name: " << employee.getName() << endl;
+    cout << "Age: " << employee.getAge() << endl;
+    cout << "Position: " << employee.getPosition() << endl;
+    cout << "Salary: " << employee.getSalary() << endl;
 
     return 0;
 }
