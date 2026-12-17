@@ -40,7 +40,7 @@ class BankAccount {
 
 
         // Setters
-        void setAccountNumber(const int &accountNumberP) {
+        void setAccountNumber(int accountNumberP) {
             accountNumber = accountNumberP;
         }
 
@@ -49,7 +49,7 @@ class BankAccount {
             holderName = holderNameP;
         }
 
-        void setBalance(const double &balanceP) {
+        void setBalance(double balanceP) {
             if (balanceP > 0) {
                 balance = balanceP;
             } else {
@@ -68,7 +68,7 @@ class BankAccount {
 
 
         // Behaviours - other methods
-        void deposit(const string &holderNameP, const double &amount) {
+        void deposit(const string &holderNameP, double amount) {
             if (holderNameP != holderName) {
                 cout << "Holder name does not have the same name!" << endl;
                 return;
@@ -80,7 +80,7 @@ class BankAccount {
             }
         }
 
-        void withdraw(const string &holderNameP, const double &amount) {
+        void withdraw(const string &holderNameP, double amount) {
             if (holderNameP != holderName) {
                 cout << "Holder name does not have the same name!" << endl;
                 return;
