@@ -5,30 +5,30 @@
 
 #ifndef CPP_OOP_EXAMPLES_AND_EXERCISES_PRODUCT_H
 #define CPP_OOP_EXAMPLES_AND_EXERCISES_PRODUCT_H
-#include <string>
+using namespace std;
 
 // Preview Product class
 class Product {
     // Member variables
 private:
     int id;
-    std::string name;
+    string name;
     double price;
 
 public:
     // Constructors
     Product();
-    Product(int, std::string, double);
+    Product(int, string, double);
 
     // Getters
     int getId() const;
-    std::string getProductName() const;
+    string getProductName() const;
     double getPrice() const;
 };
 
 
 // Implementation here
-Product::Product(int idP, std::string nameP, double priceP) {
+Product::Product(int idP, string nameP, double priceP) {
     id = idP;
     name = nameP;
     price = priceP;

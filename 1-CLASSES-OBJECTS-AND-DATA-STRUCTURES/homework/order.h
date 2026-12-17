@@ -4,25 +4,26 @@
 
 #ifndef CPP_OOP_EXAMPLES_AND_EXERCISES_ORDER_H
 #define CPP_OOP_EXAMPLES_AND_EXERCISES_ORDER_H
-#include <string>
-#include <vector>
+
 #include "product.h"
+
+using namespace std;
 
 class Order {
     // Member variables
 private:
     int id;
-    std::string customerName;
-    std::vector<Product> products;
+    string customerName;
+    vector<Product> products;
 
 public:
     Order();
-    Order(int, std::string);
+    Order(int, string);
 
     // Getters
     int getOrderID() const;
-    std::string getCustomerName() const;
-    std::vector<Product> getOrderedProducts() const;
+    string getCustomerName() const;
+    vector<Product> getOrderedProducts() const;
 
     // Behaviours - other methods
     double calculateOrderTotal() const;
@@ -31,7 +32,7 @@ public:
 
 
 // Implementation here
-Order::Order(int idP,std::string customerNameP) {
+Order::Order(int idP,string customerNameP) {
     id = idP;
     customerName = customerNameP;
 }
@@ -40,11 +41,11 @@ int Order::getOrderID() const {
     return id;
 }
 
-std::string Order::getCustomerName() const {
+string Order::getCustomerName() const {
     return customerName;
 }
 
-std::vector<Product> Order::getOrderedProducts() const {
+vector<Product> Order::getOrderedProducts() const {
     return products;
 }
 
