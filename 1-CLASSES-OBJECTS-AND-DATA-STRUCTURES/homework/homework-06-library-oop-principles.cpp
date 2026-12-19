@@ -39,7 +39,29 @@ using namespace std;
 /* Solution */
 
 class Book {
-    // TODO:
+private:
+    string title;
+    string author;
+    int year;
+
+public:
+    Book() {
+        title = "";
+        author = "";
+        year = 0;
+    }
+
+    Book(string t, string a, int y) {
+        title = t;
+        author = a;
+        year = y;
+    }
+
+    void display() {
+        cout << "Book title: " << title << endl;
+        cout << "Book author: " << author << endl;
+        cout << "Book year: " << year << endl;
+    }
 };
 
 
@@ -50,13 +72,14 @@ int main() {
 
     cout << "Enter details for " << librarySize << " books:" << endl;
     for (int i = 0; i < librarySize; ++i) {
-        // TODO: 
+        library[i] = Book("Book " + to_string(i + 1), "Author " + to_string(i + 1), 2020 + i);
     }
 
     cout << endl << "Library Contents:" << endl;
     for (int i = 0; i < librarySize; ++i) {
         cout << "Book " << i + 1 << ":" << endl;
-        // TODO:
+        library[i].display();
+        cout << endl;
     }
 
 }
