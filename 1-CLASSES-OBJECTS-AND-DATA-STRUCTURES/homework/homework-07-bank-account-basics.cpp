@@ -35,8 +35,47 @@ using namespace std;
     Solution 
 */
 class BankAccount {
+private:
+    int accountNumber;
+    double balance;
+
+public:
+    BankAccount (int);
+    ~BankAccount ();
+    void deposit(double);
+    void withdraw(double);
+    double getBalance();
+};
+
+
+BankAccount::BankAccount(int accNum) {
+    accountNumber = accNum;
+    balance = 0;
 }
 
+BankAccount::~BankAccount() {
+    cout << accountNumber << " closed!" << endl;
+}
+
+void BankAccount::deposit(double amount) {
+    if (amount <= 0) {
+        cout << "Deposit must be greater than zero." << endl;
+        return;
+    };
+    balance += amount;
+}
+
+void BankAccount::withdraw(double amount) {
+    if (amount <= 0 || amount > balance) {
+        cout << "Withdraw must be greater than zero or amount is not greater than balance" << endl;
+        return;
+    }
+    balance -= amount;
+}
+
+double BankAccount::getBalance() {
+    return balance;
+}
 
 int main() {
 
