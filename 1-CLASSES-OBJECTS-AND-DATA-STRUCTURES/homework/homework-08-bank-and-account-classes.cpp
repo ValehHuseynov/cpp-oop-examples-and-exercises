@@ -50,6 +50,88 @@ using namespace std;
     Solution 
 */
 
+class BankAccount {
+private:
+    int accountNumber;
+    double balance;
+
+public:
+    BankAccount();
+    BankAccount(int);
+    BankAccount(int, double);
+    ~BankAccount();
+
+    void deposit(double);
+    void withdraw(double);
+    void displayBalance();
+};
+
+BankAccount::BankAccount() {
+    accountNumber = 0;
+    balance = 0;
+}
+
+BankAccount::BankAccount(int accNum) {
+    accountNumber = accNum;
+    balance = 0;
+}
+
+BankAccount::BankAccount(int accNum, double balanceParam) {
+    accountNumber = accNum;
+    balance = balanceParam;
+}
+
+BankAccount::~BankAccount() {
+    cout << accountNumber << " closed!" << endl;
+}
+
+void BankAccount::deposit(double amount) {
+    if (amount <= 0) {
+        cout << "Amount must be greater than zero!" << endl;
+        return;
+    }
+    balance += amount;
+}
+
+void BankAccount::withdraw(double amount) {
+    if (amount <= 0 || balance < amount) {
+        cout << "Withdraw must be greater than zero or amount is not greater than balance" << endl;
+        return;
+    }
+
+    balance -= amount;
+}
+
+
+
+void BankAccount::displayBalance() {
+    cout << accountNumber << " balance: " << balance << endl;
+}
+
+
+class Bank {
+private:
+    int numAccounts;
+    BankAccount* accounts;
+
+public:
+    Bank() = default;
+    Bank(int);
+    ~Bank();
+
+};
+
+Bank::Bank(int number) {
+    numAccounts = number;
+    accounts = new BankAccount[numAccounts];
+}
+
+Bank::~Bank() {
+    delete[] accounts;
+    accounts = nullptr;
+    cout << "Accounts removed from heap!" << endl;
+}
+
 
 
 int main() {
