@@ -63,7 +63,7 @@ public:
 
     void deposit(double);
     void withdraw(double);
-    void displayBalance();
+    void displayBalance() const;
 };
 
 BankAccount::BankAccount() {
@@ -104,7 +104,7 @@ void BankAccount::withdraw(double amount) {
 
 
 
-void BankAccount::displayBalance() {
+void BankAccount::displayBalance() const {
     cout << accountNumber << " balance: " << balance << endl;
 }
 
@@ -112,25 +112,52 @@ void BankAccount::displayBalance() {
 class Bank {
 private:
     int numAccounts;
-    BankAccount* accounts;
+    BankAccount** accounts;
 
 public:
     Bank() = default;
     Bank(int);
     ~Bank();
 
+    void performTransactions();
+    void displayAllBalances() const;
+
 };
 
 Bank::Bank(int number) {
     numAccounts = number;
-    accounts = new BankAccount[numAccounts];
+    accounts = new BankAccount*[numAccounts];
+
+    for (int i = 0; i < numAccounts; i++) {
+        accounts[i] = new BankAccount(i + 1);
+    }
+
 }
 
 Bank::~Bank() {
+    for (int i = numAccounts; i >= 0; i--) {
+        delete accounts[i];
+        accounts[i] = nullptr;
+    }
+
     delete[] accounts;
     accounts = nullptr;
     cout << "Accounts removed from heap!" << endl;
 }
+
+void Bank::performTransactions() {
+    accounts[0]->deposit(1000);
+    accounts[1]->deposit(500);
+    accounts[2]->deposit(200);
+    accounts[2]->withdraw(50);
+};
+
+
+void Bank::displayAllBalances() const {
+    for (int i = 0; i < numAccounts; i++) {
+        accounts[i]->displayBalance();
+    }
+};
 
 
 
