@@ -28,7 +28,45 @@ using namespace std;
 
 /* Solution */
 
+class MathOperations {
+private:
+    double value;
 
+public:
+    MathOperations(int value) {
+        this->value = value;
+    };
+
+    MathOperations * add(int value) {
+        this->value += value;
+        return this;
+    }
+
+    MathOperations * subtract(int value) {
+        this->value -= value;
+        return this;
+    }
+
+    MathOperations * multiply(int value) {
+        this->value *= value;
+        return this;
+    }
+
+    MathOperations * divide(int value) {
+        if (value != 0) {
+            this->value /= value;
+            return this;
+        } else {
+            cout << "Division value must be different than zero!" << endl;
+            return this;
+        }
+    }
+
+    double getResult() {
+        return this->value;
+    }
+
+};
 
 
 int main() {
