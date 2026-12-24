@@ -95,7 +95,7 @@ void BankAccount::deposit(double amount) {
 
 void BankAccount::withdraw(double amount) {
     if (amount <= 0 || balance < amount) {
-        cout << "Withdraw must be greater than zero or amount is not greater than balance" << endl;
+        cout << "Withdraw must be greater than zero or Insufficient balance" << endl;
         return;
     }
 
@@ -115,11 +115,10 @@ private:
     BankAccount** accounts;
 
 public:
-    Bank() = default;
     Bank(int);
     ~Bank();
 
-    void performTransactions();
+    void performTransactions() const;
     void displayAllBalances() const;
 
 };
@@ -135,7 +134,7 @@ Bank::Bank(int number) {
 }
 
 Bank::~Bank() {
-    for (int i = numAccounts; i >= 0; i--) {
+    for (int i = 0; i < numAccounts; i++) {
         delete accounts[i];
         accounts[i] = nullptr;
     }
@@ -145,19 +144,19 @@ Bank::~Bank() {
     cout << "Accounts removed from heap!" << endl;
 }
 
-void Bank::performTransactions() {
+void Bank::performTransactions() const {
     accounts[0]->deposit(1000);
     accounts[1]->deposit(500);
     accounts[2]->deposit(200);
     accounts[2]->withdraw(50);
-};
+}
 
 
 void Bank::displayAllBalances() const {
     for (int i = 0; i < numAccounts; i++) {
         accounts[i]->displayBalance();
     }
-};
+}
 
 
 
