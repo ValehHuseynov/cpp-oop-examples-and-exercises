@@ -25,15 +25,43 @@ using namespace std;
 
 /* Solution */
 struct Student {
-    // Complete the code
+    string name;
+    int rollNumber;
+    int mathMarks;
+    int physicsMarks;
+    int chemistryMarks;
 };
 
 class Classroom {
-    private:
-        vector<Student> students;
+private:
+    vector<Student> students;
 
-    public:
-        // Complete the code
+public:
+    Classroom() = default;
+
+    void addStudent(Student student) {
+        this->students.push_back(student);
+    }
+
+    void displayStudents() {
+        for (int i = 0; i < this->students.size(); i++) {
+            Student student = this->students.at(i);
+            cout << "Student: " << student.name << endl;
+            cout << "Roll Number: " << student.rollNumber << endl;
+            cout << "Maths Marks: " << student.mathMarks << endl;
+            cout << "Physics Marks: " << student.physicsMarks << endl;
+            cout << "Chemistry Marks: " << student.chemistryMarks << endl;
+            cout << endl;
+        }
+    }
+
+    void displayAverageMarks() {
+        for (int i = 0; i < this->students.size(); i++) {
+            Student student = this->students.at(i);
+            cout << "Student: " << student.name << " , average marks is " << (student.mathMarks + student.physicsMarks + student.chemistryMarks) / 2 << endl;
+        }
+    };
+
 };
 
 
