@@ -30,7 +30,7 @@ using namespace std;
 
 class MathOperations {
 private:
-    double value;
+    int value;
 
 public:
     MathOperations(int value) {
@@ -55,14 +55,14 @@ public:
     MathOperations * divide(int value) {
         if (value != 0) {
             this->value /= value;
-            return this;
         } else {
             cout << "Division value must be different than zero!" << endl;
-            return this;
         }
+
+        return this;
     }
 
-    double getResult() {
+    int getResult() {
         return this->value;
     }
 
